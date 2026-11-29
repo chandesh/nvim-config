@@ -348,7 +348,7 @@ keymap.set("v", "<leader>sw", function()
 end, { desc = "Search current selection" })
 
 -- ── Window Maximize (Zoom) ──────────────────────────────────────────────────
-keymap.set("n", "<leader>sm", function() Snacks.zen.zoom() end, { desc = "Toggle zoom" })
+keymap.set("n", "<leader>sm", function() require('config.zoom').toggle() end, { desc = "Toggle zoom" })
 
 -- ── Environment Bridge ─────────────────────────────────────────────────────
 local env_bridge = require('config.env_bridge')
