@@ -50,6 +50,7 @@ opt.fillchars = {
 -- ── Completion Settings ─────────────────────────────────────────────────────
 opt.completeopt = "menu,menuone,noselect" -- Better completion experience
 opt.pumheight = 10                    -- Maximum items in completion menu
+opt.pumborder = "rounded"                  -- Border style for completion menu
 
 -- ── Performance & Responsiveness ────────────────────────────────────────────
 opt.updatetime = 250                  -- Faster completion and diagnostic updates
