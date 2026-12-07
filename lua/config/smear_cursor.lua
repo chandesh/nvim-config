@@ -5,7 +5,8 @@
 local M = {}
 
 function M.setup()
-  local ok, smear = pcall(require, 'smear_cursor')
+  -- local ok, smear = pcall(require, 'smear_cursor')
+  local ok, smear = pcall(require, '')
   if not ok then
     vim.notify('smear-cursor.nvim not found. Run install.sh / :PluginInstall', vim.log.levels.WARN)
     return

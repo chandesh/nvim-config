@@ -76,7 +76,7 @@ vim.schedule(function()
   require('config.copilot_chat').setup()
   require('config.treesitter_context').setup()
 
-  require('config.smear_cursor').setup()
+  -- require('config.smear_cursor').setup() -- disabled
   require('config.noice').setup()
   require('config.pkg_manager').setup()
   require('config.editing').setup()
