@@ -28,7 +28,10 @@ local function render(win)
 end
 
 function M.toggle()
-  local win = require('snacks').zen.zoom()
+  -- No border: the global border adds 2 rows on top of zen's full-height
+  -- calculation, which pushes the float over the last screen row and hides
+  -- the global lualine statusline. `zoom` nests its own window config.
+  local win = require('snacks').zen.zoom({ zoom = { win = { border = 'none' } } })
 
   -- Toggling zoom off returns nil; drop the refresh hooks with the window.
   if not (win and win.win and vim.api.nvim_win_is_valid(win.win)) then

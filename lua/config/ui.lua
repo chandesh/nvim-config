@@ -280,33 +280,33 @@ function M.setup()
     sections = {
       lualine_a = { "mode" },
       lualine_b = {
+        { "branch", icon = '\u{e725}', color = { fg = "#1c1c1c", bg = "#b5663d" } },
+      },
+      lualine_c = {
         { "filename", path = 1, file_status = true, fmt = function(name)
           local icon = icons_by_ft[vim.bo.filetype]
           if icon then return icon .. ' ' .. name end
           return name
         end, color = { fg = "#e4b622", bg = "#024554" } },
       },
-      lualine_c = {
-        { "branch", icon = '\u{e725}', color = { fg = "#1c1c1c", bg = "#b5663d" } },
-        { "diff", symbols = { added = '\u{f067}', modified = '\u{f044}', removed = '\u{f068}' }, color = { fg = "#c1c1c1", bg = "#02383e" } },
+      lualine_x = {
+        { show_macro_recording, color = { fg = "#ff9e64", bg = "#2a2a2a" } },
         { "diagnostics", symbols = { error = '\u{f057} ', warn = '\u{f071} ', info = '\u{f05a} ', hint = '\u{f0eb} ' }, color = { bg = "#313C37" }, always_visible = false },
+        { "diff", symbols = { added = '\u{f067}', modified = '\u{f044}', removed = '\u{f068}' }, color = { fg = "#c1c1c1", bg = "#02383e" } },
+        { python_env, color = { fg = "#1c1c1c", bg = "#03a678" } },
+        { copilot_status, color = { fg = "#00f5ff", bg = "#0d4f3c" } },
+        { plugin_manager_status, color = plugin_manager_color },
+        { env_sync_status, color = env_sync_color },
+        { dap_status, color = dap_color },
+        { pyright_status, color = pyright_color },
+        { lsp_status, color = { fg = "#7dcfff", bg = "#1a3a4a" } },
       },
-        lualine_x = {
-          { show_macro_recording, color = { fg = "#ff9e64", bg = "#2a2a2a" } },
-          { python_env, color = { fg = "#1c1c1c", bg = "#03a678" } },
-          { copilot_status, color = { fg = "#00f5ff", bg = "#0d4f3c" } },
-         { plugin_manager_status, color = plugin_manager_color },
-          { env_sync_status, color = env_sync_color },
-          { dap_status, color = dap_color },
-          { pyright_status, color = pyright_color },
-          { lsp_status, color = { fg = "#7dcfff", bg = "#1a3a4a" } },
-        },
-
       lualine_y = {
         { "progress", color = { fg = "#1c1c1c", bg = "#e4b622" } },
+      },
+      lualine_z = {
         { "location", color = { fg = "#c3ccdc", bg = "#424242" } },
       },
-      lualine_z = {},
     },
     winbar = {
       lualine_c = {
