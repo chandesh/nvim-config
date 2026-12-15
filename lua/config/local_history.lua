@@ -195,7 +195,7 @@ function M.show_history()
         local snapshot_path = dir .. '/' .. snap.ts
         local old_text = read_file_text(snapshot_path)
         local current_text = table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '\n')
-        local diff = render_diff(vim.diff(old_text, current_text, { result_type = 'lua' }))
+        local diff = render_diff(vim.text.diff(old_text, current_text, { result_type = 'lua' }))
         if not diff then
           vim.notify('No differences with current version', vim.log.levels.INFO)
           return
@@ -236,7 +236,7 @@ function M.show_history()
         local snap_new = snapshots[idx]
         local old_text = read_file_text(dir .. '/' .. snap_old.ts)
         local new_text = read_file_text(dir .. '/' .. snap_new.ts)
-        local diff = render_diff(vim.diff(old_text, new_text, { result_type = 'lua' }))
+        local diff = render_diff(vim.text.diff(old_text, new_text, { result_type = 'lua' }))
         if not diff then
           vim.notify('No differences', vim.log.levels.INFO)
           return

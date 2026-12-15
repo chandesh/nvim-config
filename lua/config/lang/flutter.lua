@@ -41,14 +41,14 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
     -- they don't shadow the global `<leader>f*` Snacks pickers (`<leader>fr`
     -- recent files, `<leader>fh` help, …) or the global DAP keys in keymaps.lua.
     local km = vim.keymap.set
-    km('n', '<leader>flr', '<Cmd>FlutterRun<CR>',        { buffer = 0, desc = 'Flutter run' })
-    km('n', '<leader>fld', '<Cmd>FlutterDevices<CR>',    { buffer = 0, desc = 'Flutter select device' })
-    km('n', '<leader>fle', '<Cmd>FlutterEmulators<CR>',  { buffer = 0, desc = 'Flutter select emulator' })
-    km('n', '<leader>flh', '<Cmd>FlutterReload<CR>',     { buffer = 0, desc = 'Flutter hot reload' })
-    km('n', '<leader>flR', '<Cmd>FlutterRestart<CR>',    { buffer = 0, desc = 'Flutter hot restart' })
-    km('n', '<leader>flq', '<Cmd>FlutterQuit<CR>',       { buffer = 0, desc = 'Flutter quit session' })
-    km('n', '<leader>flo', '<Cmd>FlutterOutlineToggle<CR>', { buffer = 0, desc = 'Flutter widget outline' })
-    km('n', '<leader>flv', '<Cmd>FlutterVisualDebug<CR>',   { buffer = 0, desc = 'Flutter visual debug' })
+    km('n', '<leader>flr', '<Cmd>FlutterRun<CR>',        { buf = 0, desc = 'Flutter run' })
+    km('n', '<leader>fld', '<Cmd>FlutterDevices<CR>',    { buf = 0, desc = 'Flutter select device' })
+    km('n', '<leader>fle', '<Cmd>FlutterEmulators<CR>',  { buf = 0, desc = 'Flutter select emulator' })
+    km('n', '<leader>flh', '<Cmd>FlutterReload<CR>',     { buf = 0, desc = 'Flutter hot reload' })
+    km('n', '<leader>flR', '<Cmd>FlutterRestart<CR>',    { buf = 0, desc = 'Flutter hot restart' })
+    km('n', '<leader>flq', '<Cmd>FlutterQuit<CR>',       { buf = 0, desc = 'Flutter quit session' })
+    km('n', '<leader>flo', '<Cmd>FlutterOutlineToggle<CR>', { buf = 0, desc = 'Flutter widget outline' })
+    km('n', '<leader>flv', '<Cmd>FlutterVisualDebug<CR>',   { buf = 0, desc = 'Flutter visual debug' })
 
     -- nvim-dap keys (buffer-local to dart files). F5/F10/F11/F12 are free in
     -- this config. Breakpoint toggling uses the global `<leader>db` already
@@ -59,9 +59,9 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
         require('dap')[method]()
       end
     end
-    km('n', '<F5>',   dap_cmd('continue'),  { buffer = 0, desc = 'DAP continue' })
-    km('n', '<F10>',  dap_cmd('step_over'), { buffer = 0, desc = 'DAP step over' })
-    km('n', '<F11>',  dap_cmd('step_into'), { buffer = 0, desc = 'DAP step into' })
-    km('n', '<F12>',  dap_cmd('step_out'),  { buffer = 0, desc = 'DAP step out' })
+    km('n', '<F5>',   dap_cmd('continue'),  { buf = 0, desc = 'DAP continue' })
+    km('n', '<F10>',  dap_cmd('step_over'), { buf = 0, desc = 'DAP step over' })
+    km('n', '<F11>',  dap_cmd('step_into'), { buf = 0, desc = 'DAP step into' })
+    km('n', '<F12>',  dap_cmd('step_out'),  { buf = 0, desc = 'DAP step out' })
   end,
 })

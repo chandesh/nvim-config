@@ -1,5 +1,5 @@
 -- ~/.config/nvim/init.lua
--- Neovim 0.12.6 | vim.pack | Python/Django · TypeScript/Angular/React · Go
+-- Neovim 0.13.0 | vim.pack | Python/Django · TypeScript/Angular/React · Go
 -- Target startup: <30ms (Zed-comparable)
 -- Architecture: theme + options only at startup, everything deferred
 
@@ -9,16 +9,21 @@ vim.g.loaded_perl_provider   = 0
 vim.g.loaded_python_provider = 0   -- only use python3
 vim.g.loaded_node_provider   = 0   -- copilot handles node
 
--- Disable built-in plugins that aren't used
+-- Disable built-in plugins that aren't used. Each name is still checked by a
+-- runtime file in 0.13; the netrw/zip/dir handlers are gated separately below.
 local disabled_plugins = {
-  'gzip','zip','zipPlugin','tar','tarPlugin','getscript','getscriptPlugin',
-  'vimball','vimballPlugin','2html_plugin','logiPat','rrhelper',
-  'netrw','netrwPlugin','netrwSettings','netrwFileHandlers',
-  'matchit','matchparen','spec','shada_plugin',
+  'gzip','tar','tarPlugin','2html_plugin',
+  'netrw','netrwPlugin',
+  'matchit','matchparen','shada_plugin',
 }
 for _, plugin in ipairs(disabled_plugins) do 
   vim.g['loaded_'..plugin] = 1 
 end
+
+-- 0.13 builtin handlers: directories open in snacks.explorer, zips as plain
+-- buffers. Both plugins bail on a non-nil guard, whatever its value.
+vim.g.loaded_nvim_dir_plugin = 1
+vim.g.loaded_nvim_zip_plugin = 1
 
 -- Set leader keys early
 vim.g.mapleader      = ' '

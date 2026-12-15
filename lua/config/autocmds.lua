@@ -10,17 +10,15 @@ end
 
 -- ── System Polishing ─────────────────────────────────────────────────────────
 
--- Reload files when they change on disk (Focus Gained / Term Close)
-vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
-  group = augroup("checktime"),
-  command = "checktime",
-})
+-- External file changes reload via 'autoread' file watchers (0.13+); the old
+-- FocusGained/TermClose :checktime autocmd is no longer needed.
 
--- Highlight on yank
+-- Highlight on yank (hl_op also covers TextPutPost; defaults match on_yank:
+-- higroup=IncSearch, no highlight during macro playback)
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup("highlight_yank"),
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
@@ -62,7 +60,7 @@ vim.api.nvim_create_autocmd("FileType", {
   },
   callback = function(event)
     vim.bo[event.buf].buflisted = false
-    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = event.buf, silent = true })
+    vim.keymap.set("n", "q", "<cmd>close<cr>", { buf = event.buf, silent = true })
   end,
 })
 

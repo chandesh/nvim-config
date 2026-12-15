@@ -68,7 +68,7 @@ vim.api.nvim_create_autocmd('FileType', {
     M.ensure_setup()
 
     vim.api.nvim_create_autocmd({ 'BufWritePost', 'InsertLeave' }, {
-      buffer = 0,
+      buf = 0,
       callback = function() require('lint').try_lint() end
     })
 
@@ -104,9 +104,9 @@ vim.api.nvim_create_autocmd('FileType', {
     end
 
     vim.keymap.set('n', '<leader>ci', function() add_python_import(false) end,
-      { buffer = 0, desc = 'Add Python import' })
+      { buf = 0, desc = 'Add Python import' })
     vim.keymap.set('x', '<leader>ci', function() add_python_import(true) end,
-      { buffer = 0, desc = 'Add Python import (selection)' })
+      { buf = 0, desc = 'Add Python import (selection)' })
   end,
 })
 

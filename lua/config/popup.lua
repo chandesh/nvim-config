@@ -87,7 +87,7 @@ M.close_all = function()
   pcall(function()
     for _, win in ipairs(vim.api.nvim_list_wins()) do
       local buf = vim.api.nvim_win_get_buf(win)
-      local ft  = vim.api.nvim_buf_get_option(buf, 'filetype')
+      local ft  = vim.api.nvim_get_option_value('filetype', { buf = buf })
       if vim.tbl_contains({
         'fugitive', 'fugitiveblame', 'git',
       }, ft) then
@@ -134,7 +134,7 @@ M.open_scratch = function(lines, opts)
   if opts.keymaps then
     for _, km in ipairs(opts.keymaps) do
       vim.keymap.set(km.mode or 'n', km.key, km.action,
-        { buffer = win.buf, noremap = true, silent = true, desc = km.desc })
+        { buf = win.buf, noremap = true, silent = true, desc = km.desc })
     end
   end
 

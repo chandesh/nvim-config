@@ -44,7 +44,7 @@ function M.toggle()
 
   vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI', 'CursorHold' }, {
     group = augroup,
-    buffer = vim.api.nvim_win_get_buf(target),
+    buf = vim.api.nvim_win_get_buf(target),
     callback = function() render(target) end,
   })
 

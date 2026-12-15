@@ -57,7 +57,7 @@ function M.setup()
         local gs = package.loaded.gitsigns
         local function bmap(mode, lhs, rhs, text)
           vim.keymap.set(mode, lhs, rhs,
-            { buffer = bufnr, noremap = true, silent = true, desc = text })
+            { buf = bufnr, noremap = true, silent = true, desc = text })
         end
 
         bmap('n', ']h', function()

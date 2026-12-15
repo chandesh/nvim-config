@@ -83,6 +83,7 @@ keymap.set("n", "<leader><tab>[", "<cmd>tabprevious<cr>", { desc = "Previous Tab
 
 -- ── Folding & Quickfix ───────────────────────────────────────────────────────
 keymap.set("n", "zR", "zR", { desc = "Open all folds" })
+keymap.set("n", "ZR", "<Nop>", { desc = "Disabled: 0.13 maps ZR to :restart" })
 keymap.set("n", "zM", "zM", { desc = "Close all folds" })
 keymap.set("n", "za", "za", { desc = "Toggle fold" })
 
@@ -93,10 +94,9 @@ keymap.set("n", "]l", vim.cmd.lnext, { desc = "Next location" })
 
 -- ── Diagnostics ─────────────────────────────────────────────────────────────
 local diagnostic_goto = function(next, severity)
-  local go = next and vim.diagnostic.goto_next or vim.diagnostic.goto_prev
   severity = severity and vim.diagnostic.severity[severity] or nil
   return function()
-    go({ severity = severity })
+    vim.diagnostic.jump({ count = next and 1 or -1, severity = severity })
   end
 end
 

@@ -271,7 +271,7 @@ function M.setup()
       if not client or client.name == 'copilot' then return end
       local bufnr = args.buf
       local function map(mode, lhs, rhs, desc)
-        vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, silent = true, desc = desc })
+        vim.keymap.set(mode, lhs, rhs, { buf = bufnr, silent = true, desc = desc })
       end
 
       map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Code Action")
